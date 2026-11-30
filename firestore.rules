@@ -1,0 +1,13 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Versao academica educativa do Desgolpe:
+    // A triagem e executada 100% no navegador do usuario e nenhum relato ou dado pessoal
+    // e transmitido ou gravado no Firestore.
+    // Todas as colecoes permanecem fechadas por padrao.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

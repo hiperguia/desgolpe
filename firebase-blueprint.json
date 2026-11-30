@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "Case": {
+      "title": "Case",
+      "description": "Um caso de golpe ou estelionato digital cadastrado por uma vítima na plataforma desGOLPE",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "O identificador da vítima ou usuário"
+        },
+        "scamType": {
+          "type": "string",
+          "description": "Categoria principal do golpe sofrido (ex: falso_advogado_precatorio, falsa_central_banco, falso_parente_whatsapp, pix_falso, compra_falsa_ecommerce, falso_investimento_tarefas, invasao_sequestro_perfil, golpe_olx_intermediario, falso_emprestimo_credito, falso_leilao_veiculos, extorsao_nudes_romance, falsa_intimacao_policial, golpe_falso_motoboy, outro)"
+        },
+        "channel": {
+          "type": "string",
+          "description": "Canal por onde ocorreu o primeiro contato ou abordagem (ex: whatsapp, instagram, ligacao, sms, site_falso, telegram, email, outro)"
+        },
+        "financialLoss": {
+          "type": "boolean",
+          "description": "Indica se a vítima teve perda financeira ou enviou dinheiro"
+        },
+        "lossAmount": {
+          "type": "number",
+          "description": "Valor financeiro estimado do prejuízo em Reais (R$)"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Método de pagamento utilizado no golpe (ex: pix, cartao_credito, boleto, ted_doc, cripto, nenhum)"
+        },
+        "timeElapsed": {
+          "type": "string",
+          "description": "Tempo decorrido desde a ocorrência do golpe ou transação (essencial para o MED)"
+        },
+        "answers": {
+          "type": "object",
+          "description": "Respostas detalhadas do questionário dinâmico conforme a categoria do golpe"
+        },
+        "evidence": {
+          "type": "object",
+          "description": "Dados conhecidos do golpista (chave Pix, banco, titular, telefone, link/perfil) e referências de anexos"
+        },
+        "caseDescription": {
+          "type": "string",
+          "description": "Narrativa factual livre descrita pela vítima"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["triagem", "aguardando_pagamento", "pago", "documentos_enviados", "dossie_gerado", "em_analise", "concluido"],
+          "description": "Estado atual do caso na plataforma"
+        },
+        "paymentId": {
+          "type": "string",
+          "description": "Identificador da transação no Mercado Pago, se contratado"
+        },
+        "clientData": {
+          "type": "object",
+          "description": "Dados da vítima para geração do dossiê, B.O. e procuração (nome, CPF, endereço, contato)"
+        },
+        "driveFolderUrl": {
+          "type": "string",
+          "description": "URL do repositório em nuvem gerado para o caso"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora de criação do caso"
+        }
+      },
+      "required": ["userId", "scamType", "channel", "financialLoss", "status", "createdAt"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Configurações administrativas da aplicação",
+      "type": "object",
+      "properties": {
+        "mercadoPagoAccessToken": {
+          "type": "string",
+          "description": "Token de acesso do Mercado Pago"
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/cases/{caseId}": {
+      "schema": {
+        "$ref": "#/entities/Case"
+      },
+      "description": "Armazena todos os casos de vítimas de golpes digitais atendidos pelo desGOLPE"
+    },
+    "/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/Settings"
+      },
+      "description": "Armazena configurações globais de sistema"
+    }
+  }
+}
